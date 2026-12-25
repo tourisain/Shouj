@@ -1,60 +1,137 @@
 # Shouj
 
-A quiet, local-only collection for film posters, book / manga covers and music
-album art. Built with Kotlin and Jetpack Compose, with liquid-glass controls from
-[Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)
-(`io.github.kyant0:backdrop:2.0.2`).
+> A quiet, local-only collection for film posters, book / manga covers and music album art.
 
-- Package: `com.tourisain.shouj`
-- Min SDK: 26 · Target SDK: 37 · compileSdk 37.2
-- Palette: limestone `#F1EFE7`, ink `#12110E`
-- App icon: italic Instrument Serif **S**, black on limestone
-- Top bar: wordmark on the far left, settings glass button on the far right, no icon
-- Ships with 15 curated high-resolution defaults: five film posters, five albums,
-  five book / manga covers. They are imported once into private storage; after
-  the user removes them they stay removed.
-- All covers stay in the app's private storage. The INTERNET permission is used
-  only when the user searches for a new film, album, book or manga.
-- Add screen searches IMDb and Douban for films, iTunes plus NetEase Cloud Music
-  and QQ Music for albums, and iTunes Books plus Douban Books for books/manga.
-  Chinese and international queries are supported. Choosing a result downloads its cover
-  and fills the title, creator, year, genre, rating and synopsis automatically;
-  film director and synopsis come from Douban details or OMDb.
+![Shouj banner](docs/banner.png)
 
-## Build a release
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-111111)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/tourisain/Shouj?color=111111)](https://github.com/tourisain/Shouj/releases/latest)
+![Platform](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
+![Language](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
 
-`./release.sh` automatically increments `versionCode` by one and the semantic
-patch version (`1.0.0` → `1.0.1`), then builds, signs, verifies and copies the APK
-to `dist/` and `/sdcard/Download/DSH-Go/`.
+[Download APK](https://github.com/tourisain/Shouj/releases/latest) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/tourisain/Shouj/issues) · [Contributing](CONTRIBUTING.md)
 
-Use `./release.sh --no-bump` to build the current `version.properties` unchanged,
-or `./release.sh --minor` / `--major` for those semantic steps.
+## Overview
 
-Android version rules used here:
+Shouj is a quiet, local-only collection for film posters, book / manga covers and music album art, built with Kotlin and Jetpack Compose. It uses liquid-glass controls from [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (`io.github.kyant0:backdrop:2.0.2`), a limestone palette (`#F1EFE7` / `#12110E`), Instrument Serif and JetBrains Mono.
 
-- `versionCode` is a positive, monotonically increasing integer (never reused).
-- `versionName` is `MAJOR.MINOR.PATCH`; patch increments for normal updates.
-- The same signing key must be used for every update so Android accepts the upgrade.
+- **Package:** `com.tourisain.shouj`
+- **Version:** 1.0.5 (versionCode 6)
+- **Android:** 8.0+ (minSdk 26, targetSdk 37)
+- **Stack:** Kotlin + Jetpack Compose
 
-Signing material lives in `signing/shouj-release.jks` and `keystore.properties`.
-Keep both private and backed up; losing the key means future versions cannot be
-installed over an existing Shouj installation.
+## Features
 
-## 开源许可
+- Three collections in one quiet space: film posters, books / manga covers, and music album art.
+- Ships with **15 curated high-resolution defaults**: five film posters, five albums and five book / manga covers. They are imported once into private storage; if the user removes them they stay removed.
+- Add screen searches:
+  - films via IMDb and Douban; metadata / director / synopsis via Douban film details or OMDb;
+  - albums via iTunes, NetEase Cloud Music and QQ Music;
+  - books and manga via iTunes Books and Douban Books.
+- Chinese and international queries are supported. Choosing a result downloads its cover and fills title, creator, year, genre, rating and synopsis automatically.
+- Cover artwork, details and edits stay in the app's private storage.
+- The `INTERNET` permission is used only when the user searches for a new film, album, book or manga.
+- No account, ads, analytics or background services.
 
-本项目**源代码**采用 [PolyForm Noncommercial License 1.0.0](LICENSE)（该许可属于「源码可用」许可，并非 OSI 定义的开源许可）：
+## Preview
 
-- 可以自由学习、研究、修改、二次开发和再分发；
-- **仅限非商业用途**；任何商业使用都必须事先取得作者的书面许可；
-- 再分发或发布修改版本时，须保留本许可证及原有的版权与署名声明。
+![Shouj icon](docs/icon.png)
 
-如需商业授权，请联系作者：tourisain <tourisain@163.com>。
+## Download
+
+The latest APK is published on [GitHub Releases](https://github.com/tourisain/Shouj/releases/latest):
+
+- `Shouj-1.0.5.apk` ([download](https://github.com/tourisain/Shouj/releases/download/v1.0.5/Shouj-1.0.5.apk))
+- SHA-256:
+
+```text
+b345806de5ae868af51a0765087ac3823f97ac560fc84742c597adf92028e349  Shouj-1.0.5.apk
+```
+
+```bash
+adb install -r Shouj-1.0.5.apk
+```
+
+## Build and release
+
+Requirements: JDK 21, Android SDK (platform 37.2 / build-tools 37.0.0), Gradle 9.9.3. Create `local.properties` (not committed):
+
+```properties
+sdk.dir=/path/to/Android/Sdk
+```
+
+```bash
+bash gradlew :app:assembleDebug     # debug build
+./release.sh --no-bump              # build the current version.properties
+./release.sh                        # bump patch + versionCode, build, sign, verify
+./release.sh --minor                # bump minor
+./release.sh --major                # bump major
+```
+
+`gradlew` prefers an installed Gradle 9.9.3 and falls back to the wrapper jar. Release builds require your own signing key at `signing/shouj-release.jks` with matching `keystore.properties` (both ignored by git); the script verifies the signer against `signing/cert.sha256`. **No release signing key is included in this repository.**
+
+## Project structure
+
+```text
+app/src/main/kotlin/com/tourisain/shouj/
+  MainActivity.kt           edge-to-edge entry point
+  ui/                       home, collection, add / search, detail, editor, settings
+  data/                     models, local store, cover search and metadata services
+  util/                     image and formatting helpers
+app/src/main/res/font/      Instrument Serif, JetBrains Mono
+app/src/main/assets/defaults/  15 bundled default cover images
+docs/                       banner, icon and preview assets
+release.sh                  version bump + build + sign + verify + archive
+tools/                      version bump and ZIP alignment helpers
+version.properties          current release version
+```
+
+## Tech stack
+
+- Kotlin + Jetpack Compose (foundation / animation, no Material components)
+- `io.github.kyant0:backdrop:2.0.2`, `io.github.kyant0:shapes:1.2.1` (AndroidLiquidGlass)
+- AndroidX Core / Activity Compose
+- Search services: IMDb suggestion, OMDb, Douban, NetEase Cloud Music, QQ Music, iTunes Search / Books APIs
+
+## Permissions and privacy
+
+| Permission | Purpose |
+| --- | --- |
+| `INTERNET` | Searching films, albums, books and manga and downloading selected cover images |
+
+- No location, storage, camera or microphone permissions.
+- Covers, metadata and edits are stored in the app's private storage; `allowBackup=false`.
+- Search queries are sent to the public services listed above only when the user searches; no account or personal data is uploaded.
+- Default cover artwork: see the rights note in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Third-party notices
+
+- [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass), Apache License 2.0
+- Instrument Serif and JetBrains Mono, SIL Open Font License 1.1
+- AndroidX / Jetpack Compose, Apache License 2.0
+- Default cover artwork and search results remain the property of their respective owners and are **not** covered by this project's code license.
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full details.
+
+## License
+
+The source code in this repository is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). This is a **source-available license, not an OSI-approved open-source license**.
+
+- You may study, modify, and redistribute the code for noncommercial purposes.
+- **Commercial use is not permitted** without prior written permission from the author.
+- Redistributions must keep this license and the original copyright and attribution notices.
+
+For commercial licensing, contact tourisain <tourisain@163.com>.
 
 Copyright © 2026 tourisain
 
-注意：
+This repository does not contain release signing keys (`*.jks`, `keystore.properties`, `local.properties`) or build artifacts; APKs are provided only through Releases. Third-party components, fonts and default cover artwork keep their own licenses.
 
-- 本仓库不包含发布签名密钥（`*.jks`、`keystore.properties`、`local.properties`）与构建产物，自行构建请使用自己的签名配置。
-- 第三方组件、字体、素材仍遵循其原有许可证，详见正文中的第三方声明 / 许可与署名或仓库内的许可文件。
-- 特别注意：`third_party/p7zip/` 以及由它构建的 `app/src/main/jniLibs/libp7zip.so` 等属于第三方代码，遵循 GNU LGPL 2.1 / GPL 2.0 及 unRAR 许可限制，**不受本项目的非商业许可覆盖**；再分发时须同时遵守其原有许可并提供对应源码。
+## Contributing
 
+Bug reports and pull requests are welcome via [Issues](https://github.com/tourisain/Shouj/issues). Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first. Report security issues privately as described in [SECURITY.md](SECURITY.md).
+
+## Contact
+
+- Author: tourisain
+- Email: tourisain@163.com
