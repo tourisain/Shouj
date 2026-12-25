@@ -1,6 +1,6 @@
 # Third-party notices
 
-The project's own source code is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) in [LICENSE](LICENSE). The following third-party works keep their own licenses.
+The project's own source code is licensed under the PolyForm Noncommercial License 1.0.0 in [LICENSE](LICENSE). The following third-party works keep their own licenses.
 
 ## Liquid Glass (Backdrop)
 

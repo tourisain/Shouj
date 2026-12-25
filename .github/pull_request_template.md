@@ -18,4 +18,4 @@ Closes #
 - [ ] Changes are limited to this PR's topic
 - [ ] No signing keys, `local.properties`, or build output committed
 - [ ] README / CHANGELOG / THIRD_PARTY_NOTICES updated if needed
-- [ ] I agree to license this contribution under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+- [ ] I agree to license this contribution under the PolyForm Noncommercial License 1.0.0
