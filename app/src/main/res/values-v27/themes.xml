@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Shouj" parent="Theme.Shouj.Base">
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

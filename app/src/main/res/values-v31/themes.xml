@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Shouj" parent="Theme.Shouj.Base">
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowSplashScreenBackground">#EFEDE5</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#EFEDE5</item>
+    </style>
+</resources>
