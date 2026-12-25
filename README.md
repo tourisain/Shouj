@@ -4,7 +4,7 @@
 
 ![Shouj banner](docs/banner.png)
 
-[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-111111)](LICENSE)
+[![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-111111)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/tourisain/Shouj?color=111111)](https://github.com/tourisain/Shouj/releases/latest)
 ![Platform](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
 ![Language](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
@@ -115,18 +115,19 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full details.
 
 ## License
 
-The source code in this repository is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). This is a **source-available license, not an OSI-approved open-source license**.
+The source code in this repository is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](LICENSE):
 
-- You may study, modify, and redistribute the code for noncommercial purposes.
-- **Commercial use is not permitted** without prior written permission from the author.
-- Redistributions must keep this license and the original copyright and attribution notices.
+- **Attribution** — give appropriate credit to tourisain, provide a link to the license, and indicate if changes were made;
+- **NonCommercial** — you may not use the material for commercial purposes; commercial use requires prior written permission from the author;
+- **ShareAlike** — adaptations must be distributed under the same CC BY-NC-SA 4.0 license.
+
+This is not an OSI-approved software license.
 
 For commercial licensing, contact tourisain <tourisain@163.com>.
 
 Copyright © 2026 tourisain
 
-This repository does not contain release signing keys (`*.jks`, `keystore.properties`, `local.properties`) or build artifacts; APKs are provided only through Releases. Third-party components, fonts and default cover artwork keep their own licenses.
-
+This repository does not contain release signing keys (`*.jks`, `keystore.properties`, `local.properties`) or build artifacts; APKs are provided only through Releases. Third-party components and fonts keep their own licenses.
 ## Contributing
 
 Bug reports and pull requests are welcome via [Issues](https://github.com/tourisain/Shouj/issues). Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first. Report security issues privately as described in [SECURITY.md](SECURITY.md).

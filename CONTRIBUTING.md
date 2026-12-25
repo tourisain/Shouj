@@ -35,7 +35,7 @@ Thanks for your interest in improving Shouj! Bug reports and pull requests are w
 
 ## License
 
-By submitting a pull request you agree to license your contribution under the project's [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires prior written permission from the author.
+By submitting a pull request you agree to license your contribution under the project's [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](LICENSE). Commercial use requires prior written permission from the author.
 
 ## Security
 
